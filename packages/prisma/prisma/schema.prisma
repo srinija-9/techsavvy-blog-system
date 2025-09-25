@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String?
+  published Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+model BlogCategory {
+  id        String  @id @default(cuid()) @map("_id")
+  name      String
+  value     String   @unique
+  blogs     Blog[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Blog {
+  id          String        @id @default(cuid()) @map("_id")
+  title       String
+  description String        @db.Text
+  slug        String        @unique
+  content     String        @db.Text
+  meta        Json
+  thumbnail   String
+  categoryId  String
+  category    BlogCategory  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Faq {
+  id        String   @id @default(cuid()) @map("_id")
+  question  String
+  answer    String   @db.Text
+  slug      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
