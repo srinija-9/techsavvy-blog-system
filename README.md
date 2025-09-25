@@ -1,8 +1,8 @@
 ## TechSavvy Blog – Turborepo Monorepo
 
 Monorepo using Turborepo with two Next.js apps:
-- `apps/web` – frontend with a simple hardcoded login
-- `apps/api` – API app (Next.js route handlers) with a basic health endpoint
+- `apps/web` – frontend
+- `apps/api` – API app (Next.js route handlers)
 - `packages/prisma` – Prisma schema and scripts
 
 ### Prerequisites
@@ -13,13 +13,15 @@ Monorepo using Turborepo with two Next.js apps:
 ### 10. Environment variables
 Place in repo root `.env` and copy to apps as needed.
 ```
-DATABASE_URL=postgresql://techsavvy:secret@localhost:5432/techsavvy_dev?schema=public
+DATABASE_URL=postgresql://techsavvy:secret@localhost:5432/techsavvy_dev
 JWT_SECRET=replace_with_strong_secret
+API_BEARER_TOKEN=your-secure-bearer-token-here
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
 NEXT_PUBLIC_API_URL=http://localhost:3001/api
 NODE_ENV=development
+
 ```
 
-An `.env.example` is provided.
 
 ### 9. Dev & run commands
 ```bash
@@ -44,7 +46,5 @@ cd ../web && npm run dev
 ### Hardcoded credentials (frontend only)
 - Email: `admin@techsavvy.ai`
 - Password: `Pass@123`
-
-The login simply stores a flag in `localStorage` and guards pages client-side. No user tables or auth APIs are created.
 
 
