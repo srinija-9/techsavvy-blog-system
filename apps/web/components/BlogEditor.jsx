@@ -262,7 +262,7 @@ export default function BlogEditor({
                             <div className="text-sm text-gray-500">(Optional) Add FAQs later</div>
                         )}
                     </Section>
-                </div> : <div className="lg:col-span-2">
+                </div> : <div className="lg:col-span-2 space-y-3">
                     <Section title="Meta Title">
                         <input
                             value={form.meta.title}
